@@ -1,0 +1,58 @@
+# product list (name, price)
+products = [
+    {"name": "T-shirt", "price": 10},
+    {"name": "Shoes", "price": 50},
+    {"name": "Hat", "price": 15},
+    {"name": "Jacket", "price": 80}
+]
+
+cart = []
+
+# function to show products
+def show_products():
+    print("\nAvailable Products:")
+    for i in range(len(products)):
+        print(f"{i + 1}. {products[i]['name']} - ${products[i]['price']}")
+
+# function to add to cart
+def add_to_cart(choice):
+    product = products[choice - 1]
+    cart.append(product)
+    print(f"{product['name']} added to cart!")
+
+# function to view cart
+def view_cart():
+    print("\nYour Cart:")
+    total = 0
+    for item in cart:
+        print(f"- {item['name']} (${item['price']})")
+        total += item['price']
+    print(f"Total: ${total}")
+
+# main program loop
+while True:
+    show_products()
+    print("\nOptions:")
+    print("1. Add to cart")
+    print("2. View cart")
+    print("3. Checkout (Exit)")
+
+    option = input("Choose an option: ")
+
+    if option == "1":
+        choice = int(input("Enter product number: "))
+        if 1 <= choice <= len(products):
+            add_to_cart(choice)
+        else:
+            print("Invalid choice!")
+
+    elif option == "2":
+        view_cart()
+
+    elif option == "3":
+        print("Thank you for shopping!")
+        view_cart()
+        break
+
+    else:
+        print("Invalid option!")
